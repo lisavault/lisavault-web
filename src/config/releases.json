@@ -1,0 +1,933 @@
+{
+  "$comment": "LisaVault release notes — the ONE source for /releases, the in-app 'What's new' dot, and the Play / Chrome store text. Written for USERS: no internal names, no customer data, no exploit detail. Newest first. An entry with \"status\": \"unreleased\" collects changes for the NEXT version of that platform; `node scripts/release.mjs <platform>` stamps the date and bumps the platform's version file. Builds fail if a platform's version has no entry here.",
+  "releases": [
+    {
+      "platform": "extension",
+      "version": "1.2.1",
+      "date": "2026-12-29",
+      "title": "Ready for stronger protection",
+      "changes": [
+        {
+          "kind": "security",
+          "text": "LisaVault can now read items sealed to their own entry, so a stored item cannot be swapped or replaced by an older copy without a warning. New saves switch to it in a later update."
+        },
+        {
+          "kind": "security",
+          "text": "Shared folders and emergency access can now use post-quantum keys, designed to resist future quantum computers."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.16.1",
+      "date": "2026-12-29",
+      "title": "Ready for stronger protection",
+      "changes": [
+        {
+          "kind": "security",
+          "text": "LisaVault can now read items sealed to their own entry. If a stored item is ever swapped or replaced by an older copy, it shows a warning. New saves switch to it in a later update."
+        },
+        {
+          "kind": "security",
+          "text": "Your account now gets a second, post-quantum key for sharing, ready for encryption designed to resist future quantum computers."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.13.2",
+      "status": "unreleased",
+      "title": "LisaVault for AI agents",
+      "headline": "AI agents can use your secrets without seeing them",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "A new page explains the LisaVault command-line tool for AI agents: an agent runs commands with your passwords while the secrets stay out of the conversation, and you approve each use."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.13.1",
+      "date": "2026-12-29",
+      "title": "Steadier everyday use",
+      "changes": [
+        {
+          "kind": "security",
+          "text": "Your account now gets a second, post-quantum key for sharing. It prepares shared folders and emergency access for encryption designed to resist future quantum computers."
+        },
+        {
+          "kind": "security",
+          "text": "LisaVault can now read items sealed to their own entry, so a stored item cannot be swapped or replaced by an older copy without a warning. New saves switch to it in a later update."
+        },
+        {
+          "kind": "fixed",
+          "text": "Opening LisaVault without an internet connection no longer signs you out. You see “Can’t reach LisaVault” with Try again, and nothing is lost."
+        },
+        {
+          "kind": "fixed",
+          "text": "A short server interruption no longer signs you out in the middle of what you were doing."
+        },
+        {
+          "kind": "fixed",
+          "text": "With LisaVault open in several tabs, the tab you are using no longer locks because another tab sat idle."
+        },
+        {
+          "kind": "security",
+          "text": "LisaVault now locks when you come back after your computer slept for longer than your lock time."
+        },
+        {
+          "kind": "fixed",
+          "text": "Large imports keep every item in its folder, and an interrupted import can be continued without creating duplicates."
+        },
+        {
+          "kind": "fixed",
+          "text": "If your vault cannot load, LisaVault now says so and offers Try again, instead of showing an empty vault."
+        },
+        {
+          "kind": "security",
+          "text": "Locking or signing out in one tab now locks or signs out every LisaVault tab in that browser."
+        },
+        {
+          "kind": "fixed",
+          "text": "After you change your master password on another device, the new password now unlocks this one straight away."
+        },
+        {
+          "kind": "fixed",
+          "text": "“Empty the trash” now states exactly how many items will be deleted, whatever you have typed in the search box."
+        },
+        {
+          "kind": "improved",
+          "text": "Leaving an item you are editing asks before discarding your changes, and a custom field with no name is no longer silently dropped."
+        },
+        {
+          "kind": "improved",
+          "text": "Better with a screen reader and keyboard: every field in the item editor is labelled, the code timer no longer speaks every second, and the show-password eye can be reached with Tab."
+        },
+        {
+          "kind": "improved",
+          "text": "Password strength tips are now written in plain sentences, and a revealed password is shown in full instead of being cut off."
+        },
+        {
+          "kind": "fixed",
+          "text": "On phones, the copy buttons on list rows are visible, and the Recovery Kit buttons fit on small screens."
+        },
+        {
+          "kind": "improved",
+          "text": "Large vaults stay smooth: searching and scrolling thousands of items no longer stalls."
+        },
+        {
+          "kind": "fixed",
+          "text": "Pressing Save again after a slow connection no longer creates a duplicate item, and a resumed import never saves an item twice."
+        },
+        {
+          "kind": "fixed",
+          "text": "Restoring, favouriting or permanently deleting an item now tells you if it did not work, instead of failing silently."
+        },
+        {
+          "kind": "improved",
+          "text": "Personal and Family prices now say plainly that they include GST."
+        },
+        {
+          "kind": "improved",
+          "text": "Search results now show the LisaVault icon beside lisavault.com, and a LisaVault shortcut saved to an iPhone or iPad home screen shows the icon instead of a picture of the page."
+        },
+        {
+          "kind": "improved",
+          "text": "A new, clearer typeface across the website and the web vault, and labels that look the same on every computer."
+        },
+        {
+          "kind": "improved",
+          "text": "The home page shows how to check our claims yourself: the public encryption code and the daily outside checks."
+        },
+        {
+          "kind": "improved",
+          "text": "The pricing page compares every plan side by side, and the security page now covers passkeys, sign-in alerts and post-quantum sharing keys."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.13.0",
+      "date": "2026-12-21",
+      "title": "Bring your passwords from Google",
+      "changes": [
+        {
+          "kind": "improved",
+          "text": "Importing starts with Google Password Manager, where most people already keep their passwords, with step-by-step instructions. An empty vault now offers the import first."
+        },
+        {
+          "kind": "security",
+          "text": "We now email you when your account is signed in from a device it has not used before, so you would know if someone else had your master password."
+        },
+        {
+          "kind": "new",
+          "text": "A welcome email with the three things worth doing first, and two short tips in your first week. Each tip has a one-click way to stop them."
+        },
+        {
+          "kind": "improved",
+          "text": "Links to lisavault.com shared on WhatsApp, LinkedIn or X now show a proper preview with a picture."
+        },
+        {
+          "kind": "improved",
+          "text": "Emails from LisaVault now use the same navy and gold design as the app."
+        },
+        {
+          "kind": "new",
+          "text": "A blog at lisavault.com/blog, with posts on how LisaVault works and how to keep your accounts safe. Linked from the top of every page."
+        },
+        {
+          "kind": "improved",
+          "text": "Website icons in your vault are now drawn on your device as a coloured letter. The web vault no longer asks Google for icons, so no outside company learns which websites you have saved."
+        },
+        {
+          "kind": "new",
+          "text": "The Security page links to LisaVault Proof, an open-source tool that checks this website from the outside every day and publishes every result. You can also run it yourself."
+        },
+        {
+          "kind": "new",
+          "text": "The code that encrypts your vault is now open source, with a written specification, at github.com/lisavault/lisavault-crypto."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.16.0",
+      "date": "2026-12-21",
+      "title": "Safer autofill for app logins",
+      "changes": [
+        {
+          "kind": "security",
+          "text": "A login saved for an app is now offered only in that app, never on a website, even one with a similar name."
+        },
+        {
+          "kind": "fixed",
+          "text": "Autofill on websites now checks every web address saved on a login, not only the first one."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.15.0",
+      "date": "2026-12-08",
+      "title": "Scan a card, a clearer Send screen",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Scan a card. When you add a card, tap Scan the card: LisaVault fills in the number, expiry, name and security code. Turn the card over if some details are on the back. It is read on your phone; no picture is saved."
+        },
+        {
+          "kind": "new",
+          "text": "Enter a setup key. On the Authenticator scan screen you can now type the key a website shows next to its QR code, as well as scanning it."
+        },
+        {
+          "kind": "new",
+          "text": "Passkey QR codes. Point the Authenticator scanner at the passkey QR a laptop shows and your phone takes over the sign-in, using a passkey saved in LisaVault."
+        },
+        {
+          "kind": "improved",
+          "text": "Send now opens on your active Sends: when each was created, when it expires, how often it was opened and whether it has a password. Copy, share or delete from the list; the button at the bottom right makes a new one."
+        },
+        {
+          "kind": "improved",
+          "text": "Folders have a new look. The folder button opens a sheet that shows each folder with its number of items; tap one to see what is in it, or use its menu to rename or delete it."
+        },
+        {
+          "kind": "improved",
+          "text": "Scanning starts the camera straight away; there is no second button to tap."
+        },
+        {
+          "kind": "improved",
+          "text": "On the Codes screen, the scan button is now at the bottom right, where the new-item button is in the vault."
+        },
+        {
+          "kind": "improved",
+          "text": "The bottom bar now reads Vault, Codes, Send, Generator: Codes and Send have swapped places."
+        },
+        {
+          "kind": "fixed",
+          "text": "On the scan screen, the Choose a picture button was partly cut off at the bottom on some phones."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.12.0",
+      "date": "2026-12-06",
+      "title": "Send a password without creating a vault",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "We email you when an invited friend starts to count, and again when you have earned your free year."
+        },
+        {
+          "kind": "new",
+          "text": "LisaVault Send: share a password or a note by a link that deletes itself, using only your email address and a code we mail you. No master password needed. Five links a day, text only, each lasting up to 7 days."
+        },
+        {
+          "kind": "new",
+          "text": "When you are ready, create your free vault with the same email address and your active links carry over."
+        },
+        {
+          "kind": "new",
+          "text": "Anyone who opens a link can report it if it is a scam or abusive."
+        },
+        {
+          "kind": "new",
+          "text": "Invite friends: share your invite link from the menu. When three friends join and each save five items, you get a year of Premium free."
+        },
+        {
+          "kind": "new",
+          "text": "The page where a secure link is opened can now be read in Hindi. Switch between English and हिन्दी at the top."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.14.0",
+      "date": "2026-12-08",
+      "title": "Passkeys",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Passkeys. When a website or app offers a passkey, LisaVault can now save it in your encrypted vault and sign you in with it, using your fingerprint or screen lock. Needs Android 14 or newer."
+        },
+        {
+          "kind": "new",
+          "text": "To turn it on, open Settings, tap Passkeys and switch LisaVault on in your phone's settings."
+        },
+        {
+          "kind": "new",
+          "text": "A passkey is kept inside the login it belongs to, so it syncs with your vault. Logins that hold one carry a small Passkey mark in the list; open the login to see it or remove it."
+        },
+        {
+          "kind": "improved",
+          "text": "The vault list now shows your newest items first, after your favourites, so what you just saved is at the top."
+        },
+        {
+          "kind": "improved",
+          "text": "Open any item to see when it was created and when it was last changed."
+        },
+        {
+          "kind": "improved",
+          "text": "For now passkeys are used on Android only. The website and the browser extension keep them safe in your vault but cannot sign in with them yet."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.13.0",
+      "date": "2026-12-06",
+      "title": "LisaVault now saves your logins as you sign in",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Sign in to an app or a website and LisaVault offers to save that login. You see what will be saved and confirm it, so nothing is added without you."
+        },
+        {
+          "kind": "new",
+          "text": "Changed a password somewhere? LisaVault offers to update the login it already has, and keeps the old password in its history."
+        },
+        {
+          "kind": "new",
+          "text": "Invite friends from the menu. When 3 friends join with your link and each save 5 items, you get a year of Premium free. The screen shows your link, who has joined and every rule."
+        },
+        {
+          "kind": "new",
+          "text": "Invited by a friend? Installing from their link is enough for them to get the credit, and sign-up has a small “Have an invite code?” link in case it is needed."
+        },
+        {
+          "kind": "new",
+          "text": "Tap a code on the Codes tab to copy it."
+        },
+        {
+          "kind": "new",
+          "text": "Each code has a menu: open its login, remove the code, or show it as a QR code to scan into another authenticator app or phone. Showing the QR code asks for your master password or fingerprint first."
+        },
+        {
+          "kind": "improved",
+          "text": "The Codes tab now says that your codes are on every device where you sign in, so there is nothing to transfer."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.12.0",
+      "date": "2026-12-05",
+      "title": "A proper welcome",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "The first time you open LisaVault, a few short cards explain what it does. You can create an account or sign in from any of them."
+        },
+        {
+          "kind": "new",
+          "text": "A quick tour after you first sign in shows what Vault, Send, Codes and Generator are for. Skip it any time, or run it again from your menu."
+        },
+        {
+          "kind": "fixed",
+          "text": "A new install no longer says Welcome back on the sign-in screen."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.11.1",
+      "date": "2026-12-05",
+      "title": "Scanner fix",
+      "changes": [
+        {
+          "kind": "fixed",
+          "text": "The app closed when you tapped Use the camera to scan a QR code. Scanning now works, and so do choosing a picture, importing a file and saving an export."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.11.0",
+      "date": "2026-12-05",
+      "title": "Share an item, scan codes, quicker unlock",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Share an item as a link. Open any item, tap Share, tick what to include, then choose when the link expires, how many times it can be opened and an optional password."
+        },
+        {
+          "kind": "new",
+          "text": "Add authenticator codes by scanning a QR code: the one a website shows for two-step login, or Google Authenticator's \"Transfer accounts\" QR for many codes at once. It is read on your phone."
+        },
+        {
+          "kind": "improved",
+          "text": "After you sign in, LisaVault offers once to turn on fingerprint or face unlock, so you don't have to type your master password every time."
+        },
+        {
+          "kind": "fixed",
+          "text": "The sign-in, sign-up, unlock and recovery screens now stay clear of the status bar, the camera cutout and the gesture bar, and scroll when the text is large or the screen is small."
+        },
+        {
+          "kind": "improved",
+          "text": "A slightly smaller app."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.11.0",
+      "date": "2026-12-05",
+      "title": "LisaVault is on Google Play",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "The Android app is live on Google Play. The Downloads page and the home page now link straight to it."
+        },
+        {
+          "kind": "improved",
+          "text": "The privacy policy now explains the camera: the Android app uses it only to scan a QR code for an authenticator code, and the picture never leaves your phone."
+        },
+        {
+          "kind": "new",
+          "text": "Share an item as a link. Open any item, choose Share as a link, tick what to include, then set its expiry, how many times it can be opened and an optional password. Nothing to type again."
+        },
+        {
+          "kind": "new",
+          "text": "Add authenticator codes from a QR code: paste a screenshot, drop a picture or choose one. It reads a website's QR and Google Authenticator's \"Transfer accounts\" QR, and the picture stays in your browser."
+        },
+        {
+          "kind": "improved",
+          "text": "When adding a login you can fill the Authenticator key from a picture of the QR code instead of typing it."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.2.0",
+      "date": "2026-11-21",
+      "title": "A tidier home screen",
+      "changes": [
+        {
+          "kind": "improved",
+          "text": "Tap your profile picture at the top left to open a menu with Password health, Settings, What’s new and Get started. The bottom bar is now Vault, Send, Codes and Generator."
+        },
+        {
+          "kind": "improved",
+          "text": "A new look that matches the website: navy and gold colours, the same typeface, sharper corners and a gold app icon."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.1.0",
+      "date": "2026-11-13",
+      "channel": "testing",
+      "title": "Send, more imports and Get started",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Send: share a password or note with anyone by an encrypted link that expires. Open it in any browser, no account needed."
+        },
+        {
+          "kind": "new",
+          "text": "Import from Apple Passwords, Firefox, Zoho Vault, Dashlane, Keeper, NordPass, Proton Pass, KeePass and any CSV, and LisaVault spots the right app for you."
+        },
+        {
+          "kind": "new",
+          "text": "A Get started checklist on your vault that ticks itself off as you go."
+        },
+        {
+          "kind": "improved",
+          "text": "New accounts lock after 30 minutes without activity, with a 30-minute option in Settings, and What's new is under Settings."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.10.0",
+      "date": "2026-11-13",
+      "title": "Refresh without locking",
+      "changes": [
+        {
+          "kind": "improved",
+          "text": "Refreshing the page no longer locks your vault on your own device. It stays unlocked until your \"Lock when idle\" time runs out."
+        },
+        {
+          "kind": "new",
+          "text": "Sign-in and unlock have a \"This is a shared or public computer\" option. Tick it and the vault locks the moment the page is refreshed or closed."
+        },
+        {
+          "kind": "improved",
+          "text": "Get started now leads with Import your passwords, and only ticks it once you've actually imported (or chosen to start fresh)."
+        },
+        {
+          "kind": "improved",
+          "text": "The Get started checklist is now four steps, and you can bring it back from the sidebar after hiding it."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.9.0",
+      "date": "2026-11-13",
+      "title": "Import from more apps",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Import from Apple Passwords (iCloud Keychain and Safari), Firefox, Zoho Vault, Dashlane, Keeper, NordPass, Proton Pass and KeePass, plus any other app's CSV file."
+        },
+        {
+          "kind": "improved",
+          "text": "Picked the wrong app by mistake? LisaVault recognises the file and imports it anyway, and each app shows where to find its export."
+        },
+        {
+          "kind": "improved",
+          "text": "Cards and secure notes in CSV exports now come across as cards and notes, not as logins."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.8.0",
+      "date": "2026-11-13",
+      "title": "Get started checklist",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "A Get started checklist in your vault: bring in your passwords, add the browser extension, turn on two-step login and check your password health. Steps tick themselves off as you do them."
+        },
+        {
+          "kind": "improved",
+          "text": "Signed-in devices now show the browser extension by name instead of as an unnamed browser."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.7.0",
+      "date": "2026-11-13",
+      "title": "Easier to read",
+      "changes": [
+        {
+          "kind": "improved",
+          "text": "Larger, clearer text across the whole app: every size is one step up, page and section titles stand out, and item names in your list have more room."
+        },
+        {
+          "kind": "fixed",
+          "text": "The search box at the top no longer wraps onto two lines on phones."
+        },
+        {
+          "kind": "fixed",
+          "text": "Clicking the LisaVault logo inside the app now takes you back to your vault."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.6.4",
+      "date": "2026-11-13",
+      "title": "Clearer next step after accepting",
+      "changes": [
+        {
+          "kind": "improved",
+          "text": "After you accept a family or emergency-access invitation, your vault shows that you're waiting for the inviter to confirm you, so it's clear nothing went wrong."
+        },
+        {
+          "kind": "improved",
+          "text": "When someone accepts your invitation, your vault tells you and offers a Confirm button, so nobody is left waiting."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.6.3",
+      "date": "2026-11-13",
+      "title": "Invitations you can't miss",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Family and emergency-access invitations now appear at the top of your vault as soon as you sign in with the invited email, with Accept and Decline. No need to find the email again."
+        },
+        {
+          "kind": "improved",
+          "text": "Invitation emails open a page that explains who invited you and lets you create a free account or sign in, with the right email already filled in."
+        },
+        {
+          "kind": "fixed",
+          "text": "Creating an account from an invitation link no longer loses the invitation."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.6.2",
+      "date": "2026-11-13",
+      "title": "Family sharing fixes",
+      "changes": [
+        {
+          "kind": "fixed",
+          "text": "Creating a shared collection no longer fails with \"Could not find your public key\"."
+        },
+        {
+          "kind": "fixed",
+          "text": "Re-keying a shared collection after removing a family member now works, so a removed member can't read new changes."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.6.1",
+      "date": "2026-11-13",
+      "title": "Plan and billing fixes",
+      "changes": [
+        {
+          "kind": "fixed",
+          "text": "After a paid plan ends, Plan & billing now shows that it ended and lets you choose a plan again, instead of offering to cancel a plan that was already over."
+        },
+        {
+          "kind": "fixed",
+          "text": "Files you attached stay visible, downloadable and removable on every plan. Only adding new files needs Premium."
+        },
+        {
+          "kind": "improved",
+          "text": "If a Premium plan ends, emergency access is paused rather than left half-working. Nothing is deleted, and it resumes when the plan is renewed."
+        }
+      ]
+    },
+    {
+      "platform": "extension",
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "title": "Passkeys in the browser",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Passkeys. Save a passkey in your vault and sign in to websites with it, from a LisaVault window of its own. Passkeys saved on your Android phone work here too."
+        },
+        {
+          "kind": "new",
+          "text": "Websites that ask you to confirm it is you get that only after you type your master password in the LisaVault window."
+        },
+        {
+          "kind": "improved",
+          "text": "Items show when a passkey is saved for them. You can switch passkeys off in Settings, or choose the browser instead each time."
+        },
+        {
+          "kind": "new",
+          "text": "Fill with the keyboard: Ctrl+Shift+L (Command+Shift+L on a Mac) fills the login for the page you are on. With more than one login saved for it, the list opens so you choose."
+        },
+        {
+          "kind": "new",
+          "text": "One-time codes are filled on pages that ask only for the code, including codes drawn as six separate boxes."
+        },
+        {
+          "kind": "new",
+          "text": "“Never for this site” on the save prompt. The list is in Settings, where “Ask again” brings the prompt back."
+        },
+        {
+          "kind": "new",
+          "text": "When your vault is locked, sign-in boxes show a small lock button. One click opens LisaVault to unlock."
+        },
+        {
+          "kind": "new",
+          "text": "Remove a passkey from a login in the extension."
+        },
+        {
+          "kind": "fixed",
+          "text": "“Save this login?” no longer disappears when signing in loads a new page. It now waits for you on the page that opens next."
+        },
+        {
+          "kind": "fixed",
+          "text": "The LisaVault button now appears on a password box that a website shows only after you press Next."
+        },
+        {
+          "kind": "fixed",
+          "text": "“Copy a generated password” in the right-click menu now follows your own generator settings."
+        },
+        {
+          "kind": "improved",
+          "text": "New installs now lock after 30 minutes without activity instead of 15. You can change this anytime in Settings."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.6.0",
+      "date": "2026-11-13",
+      "title": "Send",
+      "headline": "Send: share passwords securely by link",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Send: share a password or note with anyone by link. It is encrypted on your device, so we can't read it, and the person you send it to doesn't need an account."
+        },
+        {
+          "kind": "new",
+          "text": "Send links can expire after 1 hour to 30 days, open a limited number of times, and be protected with a password."
+        },
+        {
+          "kind": "improved",
+          "text": "Link previews in WhatsApp, Slack and other chat apps never use up a Send's views."
+        },
+        {
+          "kind": "improved",
+          "text": "New accounts now lock after 30 minutes without activity, and \"Lock when I switch away\" starts switched off. Both can be changed in Settings."
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.0.0",
+      "date": "2026-11-13",
+      "channel": "testing",
+      "title": "LisaVault for Android",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Your vault on Android: passwords, cards, identities and notes, encrypted on your phone."
+        },
+        {
+          "kind": "new",
+          "text": "Autofill in apps and browsers, with fingerprint or face unlock."
+        },
+        {
+          "kind": "new",
+          "text": "Built-in authenticator codes, password generator and vault health checks with breach alerts."
+        },
+        {
+          "kind": "new",
+          "text": "Import from Bitwarden, LastPass, Chrome and 1Password, and export an encrypted backup."
+        },
+        {
+          "kind": "new",
+          "text": "Account recovery with your Recovery Kit, device management, and in-app account deletion."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.5.0",
+      "date": "2026-10-07",
+      "title": "Faster filtering",
+      "changes": [
+        {
+          "kind": "improved",
+          "text": "Filters now live next to your vault: favourites, item types, folders and trash in one column, with counts."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.4.2",
+      "date": "2026-09-13",
+      "title": "Downloads",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "A Downloads page listing every way to use LisaVault, including the browser extension."
+        }
+      ]
+    },
+    {
+      "platform": "extension",
+      "version": "1.1.2",
+      "date": "2026-09-09",
+      "title": "Privacy improvement",
+      "changes": [
+        {
+          "kind": "security",
+          "text": "Sign-in protection is now fixed into the extension itself, and it no longer keeps your email address on your device after you sign out."
+        }
+      ]
+    },
+    {
+      "platform": "extension",
+      "version": "1.1.1",
+      "date": "2026-09-09",
+      "title": "Stronger sign-in protection",
+      "changes": [
+        {
+          "kind": "security",
+          "text": "Stronger protection for your master password during sign-in."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.4.1",
+      "date": "2026-09-09",
+      "title": "Stronger sign-in protection",
+      "changes": [
+        {
+          "kind": "security",
+          "text": "Stronger protection for your master password during sign-in."
+        }
+      ]
+    },
+    {
+      "platform": "extension",
+      "version": "1.1.0",
+      "date": "2026-09-08",
+      "title": "New look",
+      "changes": [
+        {
+          "kind": "improved",
+          "text": "The extension now matches LisaVault's new navy and gold design, in light and dark mode."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.4.0",
+      "date": "2026-09-07",
+      "title": "New look",
+      "changes": [
+        {
+          "kind": "improved",
+          "text": "A new navy and gold design across the website and vault."
+        }
+      ]
+    },
+    {
+      "platform": "extension",
+      "version": "1.0.0",
+      "date": "2026-09-06",
+      "title": "LisaVault for Chrome, Edge and Brave",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Fill passwords on websites, and save or update logins as you sign in."
+        },
+        {
+          "kind": "new",
+          "text": "A strong password suggested on sign-up forms, plus the generator in the toolbar."
+        },
+        {
+          "kind": "new",
+          "text": "Live authenticator codes, and all your item types, one click away."
+        },
+        {
+          "kind": "new",
+          "text": "Unlocks offline and locks itself automatically."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.3.0",
+      "date": "2026-08-30",
+      "title": "Family sharing",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Share chosen items with up to six family members. Everything else in your vault stays private to you."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.2.0",
+      "date": "2026-08-29",
+      "title": "Attachments and emergency access",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "Attach files to items, encrypted on your device, file names included."
+        },
+        {
+          "kind": "new",
+          "text": "Emergency access: choose someone you trust who can request access to your vault, with a waiting period you control."
+        },
+        {
+          "kind": "new",
+          "text": "Contact support from Settings."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.1.1",
+      "date": "2026-08-27",
+      "title": "Fix after unlocking",
+      "changes": [
+        {
+          "kind": "fixed",
+          "text": "Fixed \"could not load vault\" right after unlocking an auto-locked vault."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.1.0",
+      "date": "2026-08-21",
+      "title": "Hello, LisaVault",
+      "changes": [
+        {
+          "kind": "improved",
+          "text": "We have a new name: LisaVault. Your vault, your Recovery Kit and your backups are unchanged."
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "version": "1.0.0",
+      "date": "2026-08-17",
+      "title": "First release",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "An end-to-end encrypted vault for passwords, cards, identities and notes. Only you can read it."
+        },
+        {
+          "kind": "new",
+          "text": "Recovery Kit: get back in if you forget your master password, without us ever holding your key."
+        },
+        {
+          "kind": "new",
+          "text": "Free built-in authenticator, vault health report, breach checking and security activity log."
+        },
+        {
+          "kind": "new",
+          "text": "Import from Bitwarden, LastPass, Chrome and 1Password, and export anytime."
+        }
+      ]
+    }
+  ]
+}

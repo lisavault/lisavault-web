@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# design tooling output
+.ds-sync/
+ds-bundle/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules
+# Generated .d.ts output from the design-sync build (the ROOT types/ directory only).
+#
+# ⚠️ This MUST stay anchored with a leading slash. As a bare `types/` it matched every
+# directory named `types` at any depth — including `src/types/`, which silently kept
+# `src/types/admin.ts` out of the repo. Local builds passed (the file was on disk) while
+# every CI/Vercel build failed with "Cannot find module '@/types/admin'" plus 18
+# knock-on TS7006 errors, because untyped imports collapse to implicit `any`.
+# `src/types/vault.ts` escaped only because it was already tracked when the rule landed.
+/types/

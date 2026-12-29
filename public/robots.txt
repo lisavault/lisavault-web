@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /vault
+Disallow: /admin
+Disallow: /email-tips
+
+Sitemap: https://www.lisavault.com/sitemap.xml

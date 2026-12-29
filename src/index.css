@@ -1,0 +1,349 @@
+@import 'tailwindcss';
+/* Self-hosted (@fontsource) on purpose — the CSP is `font-src 'self'`, and a password
+   manager should not phone a third party on every page load. One variable file, 100–900. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+
+/* ───────────────────────────────────────────────────────────────
+   lisavault design system
+
+   Dark-first. A password manager should feel like a vault: deep, calm,
+   precise — never playful. A near-black NAVY ground carries everything; GOLD is the
+   brand and is reserved for it — CTA fills, focus rings, the mark — and never means
+   state. Mint means "verified / safe", orange "weak / reused", red "breached".
+
+   ⚠️ Gold is a FILL in light mode, never text: #F5B942 on white is 1.76:1. That rule is
+   encoded in the tokens — light --brand is brass, and only --brand-solid is gold.
+   ⚠️ Warning sits at hue 42 and danger at 14, 28° apart, and brand gold at 85 is 43°
+   off warning. That is not enough separation for a colour-blind reader on its own, so
+   every state in the UI carries an icon and a word too — never colour alone.
+
+   Tokens are plain CSS custom properties so they can flip at runtime, and
+   `@theme inline` maps them onto Tailwind utilities that follow the flip.
+   Add a colour here, nowhere else.
+   ─────────────────────────────────────────────────────────────── */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* surfaces, back to front */
+  --canvas: oklch(0.985 0.004 258);
+  --surface: oklch(1 0 0);
+  --raised: oklch(0.965 0.007 258);
+  --sunken: oklch(0.945 0.009 258);
+  --border: oklch(0.905 0.012 258);
+  --border-strong: oklch(0.845 0.018 258);
+
+  /* text */
+  --fg: oklch(0.205 0.028 258);
+  --muted: oklch(0.455 0.026 258);
+  --subtle: oklch(0.525 0.024 258);  /* WCAG AA on canvas/surface/raised/sunken */
+
+  /* brand + semantics
+     ⚠️ GOLD CANNOT BE TEXT IN LIGHT MODE — #F5B942 on white is 1.76:1, a hard fail.
+     So --brand (text, links, focus ring) is BRASS here, and only --brand-solid is gold,
+     always carrying the near-black --brand-fg label. The split is the rule, enforced. */
+  --brand: oklch(0.545 0.105 80);            /* brass — 4.81:1 on canvas */
+  --brand-hover: oklch(0.48 0.1 80);
+  --brand-solid: oklch(0.8 0.145 85);        /* gold fill — --brand-fg on it is 10.15:1 */
+  --brand-solid-hover: oklch(0.755 0.145 85);
+  --brand-fg: oklch(0.17 0.03 258);          /* near-black navy, on gold, BOTH themes */
+  --brand-soft: oklch(0.955 0.045 88);
+  /* Foreground for anything sitting ON --brand-soft. ⚠️ NOT --brand: brass on cream is
+     4.41:1, which misses AA — the darker step of the same ramp gives 5.81:1 here and
+     9.45:1 in dark. Use this wherever `bg-brand-soft` carries text or an icon. */
+  --brand-on-soft: oklch(0.48 0.1 80);
+  --brand-ring: oklch(0.545 0.105 80 / 0.4);
+
+  --accent: oklch(0.47 0.13 255);
+  --accent-soft: oklch(0.95 0.03 255);
+
+  --success: oklch(0.505 0.14 160);  /* AA on canvas + success-soft */
+  --success-soft: oklch(0.95 0.04 160);
+  --warning: oklch(0.545 0.185 42);  /* AA on canvas + warning-soft */
+  --warning-soft: oklch(0.958 0.032 42);
+  --danger: oklch(0.53 0.205 14);
+  --danger-soft: oklch(0.955 0.032 14);
+
+  /* Not --border: a line meant to be *felt* has to sit well under one meant to be
+     seen, and on a near-white ground the same value reads as graph paper. */
+  --grid-line: oklch(0.935 0.008 258);
+
+  --shadow-color: 258 40% 18%;
+
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: oklch(0.145 0.022 258);
+  --surface: oklch(0.192 0.026 258);
+  --raised: oklch(0.235 0.03 258);
+  --sunken: oklch(0.115 0.018 258);
+  --border: oklch(0.295 0.032 258);
+  --border-strong: oklch(0.375 0.036 258);
+
+  --fg: oklch(0.955 0.01 258);
+  --muted: oklch(0.735 0.026 258);
+  --subtle: oklch(0.63 0.028 258);  /* WCAG AA on canvas/surface/raised/sunken */
+
+  /* On the navy ground gold does both jobs at once — 11.05:1 as text, and it carries the
+     near-black --brand-fg at 10.68:1 as a fill. Unlike the old violet, no split needed. */
+  --brand: oklch(0.815 0.145 85);
+  --brand-hover: oklch(0.865 0.135 85);
+  --brand-solid: oklch(0.815 0.145 85);
+  --brand-solid-hover: oklch(0.865 0.135 85);
+  --brand-fg: oklch(0.17 0.03 258);
+  --brand-soft: oklch(0.285 0.055 85);
+  --brand-on-soft: oklch(0.865 0.135 85);
+  --brand-ring: oklch(0.815 0.145 85 / 0.45);
+
+  --accent: oklch(0.72 0.13 255);
+  --accent-soft: oklch(0.28 0.06 255);
+
+  --success: oklch(0.745 0.155 160);
+  --success-soft: oklch(0.285 0.06 160);
+  --warning: oklch(0.7 0.185 42);
+  --warning-soft: oklch(0.275 0.07 42);
+  --danger: oklch(0.675 0.195 14);
+  --danger-soft: oklch(0.28 0.075 14);
+
+  --grid-line: oklch(0.235 0.026 258);
+
+  --shadow-color: 258 60% 2%;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* ── type scale ──────────────────────────────────────────────
+     Named, not arbitrary. 133 hand-picked pixel sizes are how this app ended up with
+     body text at 13px and a 10px tier nobody could read. Use these; if a new size feels
+     necessary, the scale is wrong, not the exception.
+
+     caption   14px  micro-labels, kbd hints, timestamps — the FLOOR, never go below
+     secondary 15px  metadata and supporting text in dense UI
+     body      16px  default reading size for prose and item names
+     lead      18px  section intros and card titles
+
+     Raised one full step on 2026-11-13 (was 13/14/15/17). Measured first: ~85% of the
+     vault's text was 13–14px (caption ×134, secondary ×166, text-sm ×46), which read as
+     cramped next to Bitwarden/1Password — a fair report. Tailwind's own
+     `text-sm`/`text-xs` are raised with it below, so nothing stays on the old scale.
+     ─────────────────────────────────────────────────────────── */
+  --text-caption: 14px;
+  --text-caption--line-height: 1.45;
+  --text-secondary: 15px;
+  --text-secondary--line-height: 1.5;
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-lead: 18px;
+  --text-lead--line-height: 1.55;
+
+  /* Tailwind's built-ins, moved with the named scale (nav rows, menus and buttons use them). */
+  --text-xs: 13px;
+  --text-xs--line-height: 1.45;
+  --text-sm: 15px;
+  --text-sm--line-height: 1.5;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-solid: var(--brand-solid);
+  --color-brand-solid-hover: var(--brand-solid-hover);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-on-soft: var(--brand-on-soft);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  /* Inter: the steady, highly legible face serious security products use. system-ui rendered
+     differently on every platform and Archivo's thin, narrow body read as amateur (2026-12-29). Variable, self-hosted — the CSP allows fonts from 'self' only. */
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  /* Self-hosted so labels and passwords look the same on every system (ui-monospace was
+     Menlo on a Mac and Consolas on Windows). Passwords are read character by character —
+     the slashed zero keeps 0/O apart, and 1/l/I differ. */
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas,
+    monospace;
+
+  /* Vendor-sharp. 14px read as a consumer app; the ramp is now 4/6/8px. */
+  --radius-card: 0.5rem;
+
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    /* The web default. Components may step down from here, never silently below it. */
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+  }
+
+  /* Visible, branded focus. Never remove it: a vault is exactly the kind of app
+     people drive from the keyboard. */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--fg);
+  }
+
+  /* Scrollbars that don't fight the dark theme. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--subtle);
+    background-clip: content-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* A measured hairline grid behind hero and empty states.
+     Replaces the violet/teal radial glow: a security product should read as drafted,
+     not as atmospheric. Uses --border so it follows the theme and disappears politely
+     against every surface. */
+  /* The grid lives on a PSEUDO-ELEMENT, not on the element itself.
+     `mask-image` masks an element AND its children, so applying the fade directly to
+     .bg-aurora ghosted the hero's own copy and the assurance table along with the
+     background. The mask must only ever touch the background layer. */
+  .bg-aurora {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .bg-aurora::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 88px 88px;
+    background-position: center top;
+    /* Fades out downward rather than tiling the whole band at one weight — an even
+       grid edge-to-edge is what reads as an unstyled placeholder. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 90%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 90%);
+  }
+
+  /* Loading placeholder that matches the surface instead of flashing grey. */
+  .skeleton {
+    background-image: linear-gradient(
+      90deg,
+      var(--raised) 25%,
+      var(--border) 37%,
+      var(--raised) 63%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  /* Applied to <body> while the vault is locked — blurs any leftover paint
+     behind the lock screen so nothing readable survives a lock. */
+  .vault-blur {
+    filter: blur(14px);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+/* Print: only the Recovery Kit is ever meant to reach a printer. */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

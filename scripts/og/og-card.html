@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Source for public/og.png — the picture WhatsApp, LinkedIn, X and Slack show when a
+  lisavault.com link is shared. Re-render with `node scripts/og/render-og.mjs` after any
+  change (needs Google Chrome on this machine). Brand values are the dark theme's own
+  (see bitsaver/marketing/brand-image-style.md): no other colour belongs here.
+-->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Archivo; src: url(../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+html,body { margin:0; width:1200px; height:630px; overflow:hidden; }
+body { background:#050a13; font-family:Archivo, sans-serif; color:#ecf0f7; position:relative; }
+.grid { position:absolute; inset:0; background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px); background-size:48px 48px; -webkit-mask-image:radial-gradient(ellipse at 80% 40%,#000 0%,transparent 70%); }
+.glow { position:absolute; right:-120px; top:-80px; width:620px; height:620px; border-radius:50%; background:radial-gradient(circle,#edba4126 0%,transparent 65%); }
+.wrap { position:absolute; left:88px; top:84px; right:88px; bottom:72px; display:flex; flex-direction:column; }
+.brand { display:flex; align-items:center; gap:20px; font-size:40px; font-weight:700; letter-spacing:-0.01em; }
+.brand img { width:64px; height:64px; }
+h1 { margin:auto 0 0; font-size:74px; line-height:1.05; font-weight:700; letter-spacing:-0.02em; max-width:880px; }
+h1 span { color:#edba41; }
+p { margin:24px 0 0; font-size:30px; color:#9faaba; max-width:860px; line-height:1.35; }
+.foot { margin-top:40px; display:flex; gap:28px; font-size:22px; color:#9faaba; letter-spacing:0.02em; }
+.foot b { color:#ecf0f7; font-weight:600; }
+.shield { position:absolute; right:110px; top:150px; width:250px; opacity:.95; }
+</style></head><body>
+<div class="grid"></div><div class="glow"></div>
+<img class="shield" src="{{LOGO}}" alt="">
+<div class="wrap">
+  <div class="brand"><img src="{{LOGO}}" alt="">LisaVault</div>
+  <h1>Secure everything.<br><span>Remember nothing.</span></h1>
+  <p>An end-to-end encrypted password manager, with a way back in if you forget your master password.</p>
+  <div class="foot"><b>lisavault.com</b><span>Web · Android · Chrome extension</span></div>
+</div>
+</body></html>

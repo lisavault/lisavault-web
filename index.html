@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      ⚠️ The `?v=` is load-bearing, not decoration.
+
+      Browsers keep favicons in a store separate from the normal HTTP cache — in Chrome
+      it survives a hard reload and often a cache clear. The mark changed from a violet
+      starter-template bolt to the LisaVault shield on 2026-09-12, and without a new URL
+      every returning visitor would have gone on seeing the old one indefinitely, however
+      many times we deployed. Bump this whenever the icon changes.
+    -->
+    <!--
+      Raster copies for Google Search (which wants a square image, a multiple of 48 px) and
+      iPhone home screens, generated from favicon.svg by scripts/icons/render-icons.mjs.
+      Until 2026-12-26 there was only the SVG, and /favicon.ico fell through the SPA rewrite
+      to this page, so Google showed a blank globe beside the site in results.
+    -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-192.png?v=2" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LisaVault — Secure everything. Remember nothing.</title>
+    <meta
+      name="description"
+      content="LisaVault is an end-to-end encrypted password manager. Your vault is encrypted on your own device with a key we never receive — secure everything. remember nothing."
+    />
+    <!-- Browser chrome on mobile. Two, because the app is themeable — and #5B3DF5 sat
+         here long after the violet→navy repaint, tinting the address bar a colour that
+         appears nowhere in the product any more. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafd" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a13" />
+
+    <!-- Social preview. Kept in sync with the tagline above by hand: index.html is
+         outside the React bundle, so it cannot read src/config/env.ts. -->
+    <meta property="og:title" content="LisaVault — Secure everything. Remember nothing." />
+    <meta
+      property="og:description"
+      content="End-to-end encrypted password manager. Free, including the things others charge for."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.lisavault.com/" />
+    <meta property="og:site_name" content="LisaVault" />
+    <!-- The card WhatsApp, LinkedIn, X and Slack show for a shared link. Source:
+         scripts/og/og-card.html → `node scripts/og/render-og.mjs`. Absolute URL on the
+         canonical host: crawlers do not follow a relative path or a redirect reliably. -->
+    <meta property="og:image" content="https://www.lisavault.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LisaVault — Secure everything. Remember nothing." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.lisavault.com/og.png" />
+    <!-- Rewritten per page by the prerender and by useRouteMeta (config/page-meta.ts). -->
+    <link rel="canonical" href="https://www.lisavault.com/" />
+    <!--
+      Everything below runs BEFORE the bundle. Two problems it solves:
+
+      1. There was no loader at all. Between first paint and React mounting there is a
+         script download, parse and boot — on a slow connection that is seconds of BLANK
+         WHITE PAGE for a product whose whole pitch is that it is trustworthy.
+      2. The theme is applied by the React store's init(), so a dark-theme user got a
+         white flash first. Reading the same localStorage key here, synchronously in
+         <head>, paints the right ground immediately.
+
+      Hexes are the compiled values of --canvas / --brand / --border. They are duplicated
+      on purpose: index.html sits outside the bundle and cannot read index.css. Kept
+      short and few for exactly that reason — if this list grows, generate it.
+    -->
+    <script>
+      // No try/catch around the whole thing: a throw here would stop the page. Only the
+      // storage read can throw (Safari private mode), so only that is guarded.
+      ;(function () {
+        var stored = null
+        try { stored = localStorage.getItem('lisavault.theme') } catch (e) {}
+        var dark =
+          stored === 'dark' ||
+          ((stored === 'system' || !stored) &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) document.documentElement.classList.add('dark')
+      })()
+    </script>
+
+    <style>
+      html { background: #f8fafd; color-scheme: light; }
+      html.dark { background: #050a13; color-scheme: dark; }
+      body { margin: 0; }
+
+      /* Sits OUTSIDE #root, as an overlay, and is removed once the app has something
+         real to show.
+         It used to live inside #root so React's first render would replace it — simpler,
+         but it produced THREE loaders in a row on a cold load: this one, then the
+         Suspense fallback while the route chunk downloads, then the route guard's while
+         the session bootstraps. Each is a separate mount, so the ring restarted every
+         time and it read as separate loaders rather than one wait. Overlaying instead
+         means the later two happen underneath, invisibly, and the user sees one
+         continuous spinner. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #f8fafd;
+        transition: opacity 200ms ease-out;
+      }
+      html.dark #boot { background: #050a13; }
+      #boot.done { opacity: 0; pointer-events: none; }
+
+      /* Honest fallback. A spinner that never stops is a lie; if the bundle fails to
+         load at all, React never mounts and nothing below would ever hide this. */
+      #boot .slow {
+        max-width: 260px;
+        text-align: center;
+        font: 400 14px/1.5 system-ui, sans-serif;
+        color: #4e5765;
+        opacity: 0;
+        transition: opacity 300ms ease-in;
+      }
+      html.dark #boot .slow { color: #9faaba; }
+      #boot.slow-shown .slow { opacity: 1; }
+      /* 🔴 ONE <svg> holds the ring AND the mark — one element, one rasterisation.
+         This began as a bordered <div> for the ring plus a separate inline <svg> for the
+         mark. A CSS border paints with layout; an SVG has to be rasterised, so under real
+         latency the ring reached the live landing page WITHOUT the shield inside it. Two
+         elements can arrive separately; one cannot. Do not split them again. */
+      #boot svg { width: 76px; height: 76px; }
+      #boot .track { stroke: #dbe0e8; }
+      #boot .arc {
+        stroke: #906816;
+        /* transform-box defaults to view-box for SVG children, so 50% 50% is the centre
+           of the 76x76 viewBox — which is exactly where the circle sits. */
+        transform-origin: 50% 50%;
+        animation: boot-spin 900ms linear infinite;
+      }
+      #boot .mark { fill: #906816; }
+      #boot .hole { fill: #f8fafd; }
+      html.dark #boot .track { stroke: #232d3d; }
+      html.dark #boot .arc { stroke: #edba41; }
+      html.dark #boot .mark { fill: #edba41; }
+      html.dark #boot .hole { fill: #050a13; }
+
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+
+      /* A spinner is decoration; someone who asked for less motion gets a still mark. */
+      @media (prefers-reduced-motion: reduce) {
+        #boot .arc { animation: none; }
+
+
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot" role="status" aria-label="Loading LisaVault">
+        <svg viewBox="0 0 76 76" fill="none" aria-hidden="true">
+          <circle cx="38" cy="38" r="35" class="track" stroke-width="3" />
+          <!-- A quarter arc: 55 of the ~220 circumference. -->
+          <circle
+            cx="38" cy="38" r="35" class="arc"
+            stroke-width="3" stroke-linecap="round" stroke-dasharray="55 165"
+          />
+          <g transform="translate(22 22) scale(1)">
+            <path
+              d="M16 2.5 4.5 7.2v9.1c0 6.4 4.6 11.5 11.5 13.2 6.9-1.7 11.5-6.8 11.5-13.2V7.2L16 2.5Z"
+              class="mark"
+            />
+            <circle cx="16" cy="14" r="3.4" class="hole" />
+            <rect x="14.3" y="16.4" width="3.4" height="6.4" rx="1.7" class="hole" />
+          </g>
+        </svg>
+      <p class="slow">Still loading. Check your connection, or reload the page.</p>
+    </div>
+    <script>
+      // Independent of the bundle on purpose — if the bundle is what failed, nothing in
+      // it can run to say so.
+      setTimeout(function () {
+        var el = document.getElementById('boot')
+        if (el) el.classList.add('slow-shown')
+      }, 12000)
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
