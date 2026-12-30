@@ -46,23 +46,23 @@ describe('/security — outside-in proof', () => {
     expect(document.body.textContent).toMatch(/does not replace an independent audit/i)
   })
 
-  it('links to every open-source app and the encryption code, safely, and says the server is not open source', async () => {
+  it('links to every open-source app and the encryption code, safely', async () => {
     await openSecurityPage()
-    const link = screen.getByRole('link', { name: /github\.com\/lisavault\/lisavault-crypto/i })
-    expect(link).toHaveAttribute('href', 'https://github.com/lisavault/lisavault-crypto')
-    expect(link.getAttribute('rel')).toMatch(/noopener/)
-    for (const [name, href] of [
-      [/^web app$/i, 'https://github.com/lisavault/lisavault-web'],
-      [/^browser extension$/i, 'https://github.com/lisavault/lisavault-extension'],
-      [/^Android app$/i, 'https://github.com/lisavault/lisavault-android'],
-    ] as const) {
-      const repo = screen.getByRole('link', { name })
-      expect(repo).toHaveAttribute('href', href)
-      expect(repo.getAttribute('rel')).toMatch(/noopener/)
+    for (const href of [
+      'https://github.com/lisavault/lisavault-web',
+      'https://github.com/lisavault/lisavault-extension',
+      'https://github.com/lisavault/lisavault-android',
+      'https://github.com/lisavault/lisavault-crypto',
+    ]) {
+      const link = document.querySelector(`a[href="${href}"]`)
+      expect(link, href).not.toBeNull()
+      expect(link!.getAttribute('rel')).toMatch(/noopener/)
+      expect(link!.getAttribute('target')).toBe('_blank')
     }
-    // Honest about what is NOT published.
-    expect(document.body.textContent).toMatch(/The server is not open source/)
-    expect(document.body.textContent).toMatch(/iPhone app's code will be published when the app is released/)
+    expect(document.body.textContent).toMatch(/Every LisaVault app is open source under GPL-3.0/)
+    expect(document.body.textContent).toMatch(/iPhone app’s code will be published when it is released/)
+    // Say what is open (the apps) — never a sentence about the server's source.
+    expect(document.body.textContent).not.toMatch(/server (is|are) not (open|published)/i)
     expect(document.body.textContent).not.toMatch(/Client not yet open-source/i)
   })
 

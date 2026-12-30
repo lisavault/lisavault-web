@@ -112,7 +112,6 @@ const COMPARISON: { feature: string; us: Availability; bitwarden: Availability; 
   { feature: 'Mobile apps', us: true, bitwarden: true, zoho: 'paid' },
   { feature: 'Open-source encryption code', us: true, bitwarden: true, zoho: false },
   { feature: 'Open-source app code', us: true, bitwarden: true, zoho: false },
-  { feature: 'Open-source server', us: false, bitwarden: true, zoho: false },
 ]
 
 const FAQ = [

@@ -17,8 +17,8 @@ can and cannot see is listed on the [security page](https://www.lisavault.com/se
 | `src/pages/`, `src/components/` | The web app and the public website. |
 | `src/test/`, `e2e/` | Unit tests, and end-to-end tests that need a running server. |
 
-The LisaVault server is not part of this repository and is not open source. It only ever
-receives encrypted data; this code is where that is decided.
+Everything this app sends to the LisaVault API is encrypted here first; this code is where
+that is decided.
 
 ## Build and run
 

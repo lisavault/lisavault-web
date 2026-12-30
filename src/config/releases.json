@@ -13,7 +13,7 @@
         },
         {
           "kind": "improved",
-          "text": "The home page and the Security page link to the source of each app and say plainly what is not published: the server, which only ever receives encrypted data, and the iPhone app until it is released."
+          "text": "The Security page has a new \"Read the code\" section linking to the source of each app and to the encryption code with its specification."
         }
       ]
     },

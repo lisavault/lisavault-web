@@ -259,6 +259,33 @@ export default function SecurityPage() {
         </Card>
       </Section>
 
+      {/* open source */}
+      <Section>
+        <SectionHeading
+          title="Read the code"
+          description={`Every ${env.brandName} app is open source under GPL-3.0, and each is updated on GitHub with every release — so the code you can read is the code you are running.`}
+        />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {[
+            { name: 'Web app', href: env.webRepoUrl, body: 'The web vault and this website.' },
+            { name: 'Browser extension', href: env.extensionRepoUrl, body: 'Chrome, Edge, Brave, Opera and Arc.' },
+            { name: 'Android app', href: env.androidRepoUrl, body: 'The app on Google Play.' },
+            { name: 'Encryption', href: env.cryptoRepoUrl, body: 'The code that encrypts your vault, with a written specification and test vectors.' },
+          ].map((repo) => (
+            <a key={repo.name} href={repo.href} target="_blank" rel="noopener noreferrer" className="group">
+              <Card className="h-full p-5 transition-colors group-hover:border-brand">
+                <div className="flex items-center gap-2 text-body font-medium text-fg">
+                  {repo.name}
+                  <ExternalLink className="size-4 text-subtle" />
+                </div>
+                <p className="mt-1.5 text-secondary leading-relaxed text-muted">{repo.body}</p>
+                <p className="mt-3 font-mono text-caption text-subtle">{repo.href.replace('https://', '')}</p>
+              </Card>
+            </a>
+          ))}
+        </div>
+      </Section>
+
       {/* not yet done */}
       <div className="border-y border-border bg-sunken/40">
         <Section>
@@ -274,29 +301,8 @@ export default function SecurityPage() {
                 note: 'The crypto is standard and conservative — Argon2id, AES-256-GCM, HKDF, WebCrypto throughout, nothing invented. But nobody outside the team has reviewed it yet. We have applied to independent, non-profit security review programmes; until a review is done and its report is public, you should weigh that.',
               },
               {
-                item: 'The server is not open source',
-                note: (
-                  <>
-                    The apps are: the{' '}
-                    <a href={env.webRepoUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">web app</a>,{' '}
-                    the{' '}
-                    <a href={env.extensionRepoUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">browser extension</a>{' '}
-                    and the{' '}
-                    <a href={env.androidRepoUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">Android app</a>{' '}
-                    are published under GPL-3.0 and updated with every release, and the code that
-                    encrypts your vault has a written specification at{' '}
-                    <a href={env.cryptoRepoUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
-                      github.com/lisavault/lisavault-crypto
-                    </a>
-                    . The server is not published. It only ever receives encrypted data, and{' '}
-                    {env.brandName} Proof, above, checks what the web vault sends it. The iPhone app's
-                    code will be published when the app is released.
-                  </>
-                ),
-              },
-              {
                 item: 'No iPhone app or desktop app yet',
-                note: 'There is a browser extension for Chrome, Edge, Brave and other Chromium browsers, and an Android app on Google Play. On an iPhone or a computer without those browsers, use the web vault.',
+                note: 'There is a browser extension for Chrome, Edge, Brave and other Chromium browsers, and an Android app on Google Play. On an iPhone or a computer without those browsers, use the web vault. The iPhone app’s code will be published when it is released.',
               },
               {
                 item: 'No bug bounty programme yet',
