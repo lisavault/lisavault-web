@@ -36,9 +36,8 @@
     {
       "platform": "web",
       "version": "1.13.2",
-      "status": "unreleased",
+      "date": "2026-12-30",
       "title": "LisaVault for AI agents",
-      "headline": "AI agents can use your secrets without seeing them",
       "changes": [
         {
           "kind": "new",
