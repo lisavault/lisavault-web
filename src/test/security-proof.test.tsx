@@ -46,12 +46,23 @@ describe('/security — outside-in proof', () => {
     expect(document.body.textContent).toMatch(/does not replace an independent audit/i)
   })
 
-  it('links to the published encryption code, safely, and says the rest is not published yet', async () => {
+  it('links to every open-source app and the encryption code, safely, and says the server is not open source', async () => {
     await openSecurityPage()
     const link = screen.getByRole('link', { name: /github\.com\/lisavault\/lisavault-crypto/i })
     expect(link).toHaveAttribute('href', 'https://github.com/lisavault/lisavault-crypto')
     expect(link.getAttribute('rel')).toMatch(/noopener/)
-    expect(document.body.textContent).toMatch(/rest of the web app .* is not published yet/i)
+    for (const [name, href] of [
+      [/^web app$/i, 'https://github.com/lisavault/lisavault-web'],
+      [/^browser extension$/i, 'https://github.com/lisavault/lisavault-extension'],
+      [/^Android app$/i, 'https://github.com/lisavault/lisavault-android'],
+    ] as const) {
+      const repo = screen.getByRole('link', { name })
+      expect(repo).toHaveAttribute('href', href)
+      expect(repo.getAttribute('rel')).toMatch(/noopener/)
+    }
+    // Honest about what is NOT published.
+    expect(document.body.textContent).toMatch(/The server is not open source/)
+    expect(document.body.textContent).toMatch(/iPhone app's code will be published when the app is released/)
     expect(document.body.textContent).not.toMatch(/Client not yet open-source/i)
   })
 

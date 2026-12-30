@@ -70,6 +70,11 @@ export const env = {
   cliPackage: fromEnv('VITE_CLI_PACKAGE', '@lisavault/cli'),
   cliNpmUrl: fromEnv('VITE_CLI_NPM_URL', 'https://www.npmjs.com/package/@lisavault/cli'),
   cliRepoUrl: fromEnv('VITE_CLI_REPO_URL', 'https://github.com/lisavault/lisavault-cli'),
+  /** Open-source apps (GPL-3.0). Each is republished with every release of that app. */
+  githubOrgUrl: fromEnv('VITE_GITHUB_ORG_URL', 'https://github.com/lisavault'),
+  webRepoUrl: fromEnv('VITE_WEB_REPO_URL', 'https://github.com/lisavault/lisavault-web'),
+  extensionRepoUrl: fromEnv('VITE_EXTENSION_REPO_URL', 'https://github.com/lisavault/lisavault-extension'),
+  androidRepoUrl: fromEnv('VITE_ANDROID_REPO_URL', 'https://github.com/lisavault/lisavault-android'),
 
   isProd: import.meta.env.PROD,
 } as const

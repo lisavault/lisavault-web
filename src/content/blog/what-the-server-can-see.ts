@@ -87,6 +87,10 @@ export const whatTheServerCanSee: BlogPost = {
     },
     {
       type: 'p',
+      text: '**Update, 30 December 2026:** the web app, the browser extension and the Android app are now open source under GPL-3.0, at github.com/lisavault, and each is updated there with every release. The server is not open source, and there has still been no independent audit.',
+    },
+    {
+      type: 'p',
       text: 'The full list, with the technical details, is on our [security page](/security). If a line on it ever stops being true, that page changes first.',
     },
   ],

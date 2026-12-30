@@ -274,16 +274,23 @@ export default function SecurityPage() {
                 note: 'The crypto is standard and conservative — Argon2id, AES-256-GCM, HKDF, WebCrypto throughout, nothing invented. But nobody outside the team has reviewed it yet. We have applied to independent, non-profit security review programmes; until a review is done and its report is public, you should weigh that.',
               },
               {
-                item: 'Only the encryption code is open source so far',
+                item: 'The server is not open source',
                 note: (
                   <>
-                    The code that encrypts your vault, with a written specification and tests, is
-                    public at{' '}
+                    The apps are: the{' '}
+                    <a href={env.webRepoUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">web app</a>,{' '}
+                    the{' '}
+                    <a href={env.extensionRepoUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">browser extension</a>{' '}
+                    and the{' '}
+                    <a href={env.androidRepoUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">Android app</a>{' '}
+                    are published under GPL-3.0 and updated with every release, and the code that
+                    encrypts your vault has a written specification at{' '}
                     <a href={env.cryptoRepoUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
                       github.com/lisavault/lisavault-crypto
-                    </a>{' '}
-                    — the same files this site runs. The rest of the web app (screens, sync, settings)
-                    is not published yet; {env.brandName} Proof, above, checks what it sends.
+                    </a>
+                    . The server is not published. It only ever receives encrypted data, and{' '}
+                    {env.brandName} Proof, above, checks what the web vault sends it. The iPhone app's
+                    code will be published when the app is released.
                   </>
                 ),
               },

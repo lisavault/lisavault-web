@@ -2,6 +2,22 @@
   "$comment": "LisaVault release notes — the ONE source for /releases, the in-app 'What's new' dot, and the Play / Chrome store text. Written for USERS: no internal names, no customer data, no exploit detail. Newest first. An entry with \"status\": \"unreleased\" collects changes for the NEXT version of that platform; `node scripts/release.mjs <platform>` stamps the date and bumps the platform's version file. Builds fail if a platform's version has no entry here.",
   "releases": [
     {
+      "platform": "web",
+      "version": "1.13.3",
+      "date": "2026-12-30",
+      "title": "Open source apps",
+      "changes": [
+        {
+          "kind": "new",
+          "text": "The web app, the browser extension and the Android app are now open source under GPL-3.0, at github.com/lisavault. Each is updated there with every release, so anyone can read the code and build it themselves."
+        },
+        {
+          "kind": "improved",
+          "text": "The home page and the Security page link to the source of each app and say plainly what is not published: the server, which only ever receives encrypted data, and the iPhone app until it is released."
+        }
+      ]
+    },
+    {
       "platform": "extension",
       "version": "1.2.1",
       "date": "2026-12-29",

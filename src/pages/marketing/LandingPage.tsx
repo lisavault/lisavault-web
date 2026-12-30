@@ -111,7 +111,8 @@ const COMPARISON: { feature: string; us: Availability; bitwarden: Availability; 
   { feature: 'Browser extension', us: true, bitwarden: true, zoho: true },
   { feature: 'Mobile apps', us: true, bitwarden: true, zoho: 'paid' },
   { feature: 'Open-source encryption code', us: true, bitwarden: true, zoho: false },
-  { feature: 'Open-source app code', us: 'soon', bitwarden: true, zoho: false },
+  { feature: 'Open-source app code', us: true, bitwarden: true, zoho: false },
+  { feature: 'Open-source server', us: false, bitwarden: true, zoho: false },
 ]
 
 const FAQ = [
@@ -562,9 +563,9 @@ function CheckItYourself() {
   const proofs = [
     {
       icon: GitBranch,
-      title: 'The encryption code is public',
-      body: 'Every line that encrypts your vault is published on GitHub with a written specification and test vectors, so anyone can read it and check that it does what we say.',
-      href: env.cryptoRepoUrl,
+      title: 'The apps are open source',
+      body: 'The web app, browser extension and Android app are published on GitHub under GPL-3.0 and updated with every release — with the encryption code, its specification and test vectors. Anyone can read them and build them.',
+      href: env.githubOrgUrl,
       link: 'Read the code',
     },
     {

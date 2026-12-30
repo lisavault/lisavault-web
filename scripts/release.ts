@@ -122,7 +122,8 @@ if (cmd === 'check') {
     }
     writeFileSync(RELEASES, JSON.stringify(doc, null, 2) + '\n')
     console.log(`\n✓ releases.json updated · ${writeVersion(p, pending.version)}`)
-    console.log('  Next: build and upload/deploy as usual.')
+    console.log('  Next: build and upload/deploy as usual, then commit, and publish the public code:')
+    console.log(`  🔴 node scripts/export-public.mjs ${p} --push   (keeps github.com/lisavault/lisavault-${p} in step with what shipped)`)
   }
 } else {
   console.log('Usage: node scripts/release.ts check | notes <platform> [version] | ship <platform> [--apply]')
